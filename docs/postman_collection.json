@@ -1,0 +1,211 @@
+{
+  "info": {
+    "name": "Ominimo Blogging API",
+    "description": "Postman collection for the Laravel blogging API interview assignment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8083/api"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\":\"test@example.com\",\"password\":\"password\"}"
+            },
+            "url": "{{base_url}}/login"
+          }
+        },
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\":\"Sam Writer\",\"email\":\"sam@example.com\",\"password\":\"password\"}"
+            },
+            "url": "{{base_url}}/register"
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Posts",
+      "item": [
+        {
+          "name": "List Posts",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/posts"
+          }
+        },
+        {
+          "name": "Create Post",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"title\":\"Garage fire claim\",\"content\":\"A fire caused visible damage to the garage door and nearby wall.\",\"tags\":[\"Claims\",\"Property\"]}"
+            },
+            "url": "{{base_url}}/posts"
+          }
+        },
+        {
+          "name": "Show Post",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/posts/1"
+          }
+        },
+        {
+          "name": "Sync Post Tags",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"tags\":[\"Claims\",\"Safety\"]}"
+            },
+            "url": "{{base_url}}/posts/1/tags"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Comments",
+      "item": [
+        {
+          "name": "List Comments",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/comments"
+          }
+        },
+        {
+          "name": "Create Comment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"post_id\":1,\"body\":\"I checked the attached photos and the description looks consistent.\"}"
+            },
+            "url": "{{base_url}}/comments"
+          }
+        },
+        {
+          "name": "Flag Comment",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/comments/1/flag"
+          }
+        },
+        {
+          "name": "Unflag Comment",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/comments/1/flag"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reports",
+      "item": [
+        {
+          "name": "Posts Report",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/reports/posts?risk_level=high&logic=and&sort=comments_count&direction=desc"
+          }
+        },
+        {
+          "name": "Comments Report",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/reports/comments?flagged=1&logic=and"
+          }
+        },
+        {
+          "name": "Analytics",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/reports/analytics"
+          }
+        },
+        {
+          "name": "Export Posts CSV",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/reports/posts/export?risk_level=high&logic=and"
+          }
+        },
+        {
+          "name": "Export Comments CSV",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/reports/comments/export?flagged=1&logic=and"
+          }
+        }
+      ]
+    }
+  ]
+}
